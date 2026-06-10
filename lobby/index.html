@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameTest · Slot Lobby</title>
+    <link rel="stylesheet" href="./lobby.css" />
+  </head>
+  <body>
+    <header class="topbar" role="banner">
+      <div class="topbar-brand">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-text">GAMETEST</span>
+        <span class="brand-sub-inline">Slot QA Platform</span>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Test controls">
+        <button type="button" class="topbtn" id="topbtn-users"
+                aria-haspopup="dialog" aria-expanded="false" data-popover="popover-users">
+          <span class="topbtn-icon" aria-hidden="true">◉</span>
+          <span class="topbtn-label">Users</span>
+          <span class="topbtn-meta" id="topbtn-users-meta">—</span>
+        </button>
+
+        <button type="button" class="topbtn" id="topbtn-balance"
+                aria-haspopup="dialog" aria-expanded="false" data-popover="popover-balance">
+          <span class="topbtn-icon" aria-hidden="true">◐</span>
+          <span class="topbtn-label">Balance</span>
+          <span class="topbtn-meta" id="topbtn-balance-meta">—</span>
+        </button>
+
+        <button type="button" class="topbtn" id="topbtn-fs"
+                aria-haspopup="dialog" aria-expanded="false" data-popover="popover-fs">
+          <span class="topbtn-icon" aria-hidden="true">▶</span>
+          <span class="topbtn-label">Freespins</span>
+          <span class="topbtn-meta" id="topbtn-fs-meta">—</span>
+        </button>
+      </nav>
+
+      <div class="topbar-status">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <span class="status-label" id="active-slot-name">No slot selected</span>
+        <button type="button" class="ghost-btn" id="reload-btn" title="Reload current slot">
+          ⟳ Reload
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Slot catalogue">
+        <section class="slot-list-block" aria-labelledby="slots-heading">
+          <h2 id="slots-heading">Slots</h2>
+          <ul class="slot-list" id="slot-list" role="list">
+            <li class="slot-list-empty" aria-live="polite">Loading…</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <div class="stage-empty" id="stage-empty">
+          <div class="stage-empty-card">
+            <h1>Pick a slot</h1>
+            <p>Select a title from the left sidebar to load it in the test stage.</p>
+          </div>
+        </div>
+        <iframe
+          id="slot-frame"
+          class="slot-frame"
+          title="Slot game"
+          allow="autoplay; fullscreen"
+          sandbox="allow-scripts allow-same-origin"
+          hidden
+        ></iframe>
+      </main>
+    </div>
+
+    <!-- ====================================================== popovers ===== -->
+
+    <div class="popover" id="popover-users" role="dialog" aria-labelledby="users-heading" hidden>
+      <header class="popover-head">
+        <h2 id="users-heading">Users</h2>
+        <button type="button" class="ghost-btn ghost-btn--accent" id="new-user-btn">+ NEW USER</button>
+      </header>
+      <ul class="user-list" id="user-list" role="list">
+        <li class="slot-list-empty">Loading…</li>
+      </ul>
+      <p class="popover-hint">Click a user to switch · double-click name to rename</p>
+    </div>
+
+    <div class="popover" id="popover-balance" role="dialog" aria-labelledby="balance-heading" hidden>
+      <header class="popover-head">
+        <h2 id="balance-heading">Balance</h2>
+      </header>
+      <form class="balance-form" id="balance-form" autocomplete="off">
+        <label class="balance-label" for="balance-input">Coins to load</label>
+        <div class="balance-row">
+          <input
+            type="number"
+            inputmode="numeric"
+            id="balance-input"
+            name="balance"
+            min="0"
+            step="100"
+            value="1000"
+            required
+          />
+          <button type="submit" class="primary-btn">Apply</button>
+        </div>
+        <div class="balance-presets">
+          <button type="button" data-preset="100">100</button>
+          <button type="button" data-preset="1000">1k</button>
+          <button type="button" data-preset="10000">10k</button>
+          <button type="button" data-preset="100000">100k</button>
+        </div>
+        <p class="balance-hint" id="balance-hint">
+          Reloads the active slot with the chosen starting balance.
+        </p>
+      </form>
+    </div>
+
+    <div class="popover" id="popover-fs" role="dialog" aria-labelledby="fs-heading" hidden>
+      <header class="popover-head">
+        <h2 id="fs-heading">Grant Freespins</h2>
+      </header>
+      <form class="balance-form" id="fs-form" autocomplete="off">
+        <label class="balance-label" for="fs-input">Free spins to grant</label>
+        <div class="balance-row">
+          <input
+            type="number"
+            inputmode="numeric"
+            id="fs-input"
+            name="freespins"
+            min="0"
+            step="1"
+            value="10"
+            required
+          />
+          <button type="submit" class="primary-btn primary-btn--alt">Grant</button>
+        </div>
+        <div class="balance-presets">
+          <button type="button" data-fs-preset="5">5</button>
+          <button type="button" data-fs-preset="10">10</button>
+          <button type="button" data-fs-preset="20">20</button>
+          <button type="button" data-fs-preset="50">50</button>
+        </div>
+        <p class="balance-hint" id="fs-hint">
+          Reloads the slot directly into the freespins game with this many spins.
+        </p>
+      </form>
+    </div>
+
+    <script type="module" src="./lobby.ts"></script>
+  </body>
+</html>

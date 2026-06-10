@@ -1,0 +1,24 @@
+{
+  "name": "battery-charge-20-volt",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "BATTERY CHARGE 20 VOLT - a 5x3, 20-line PixiJS slot",
+  "scripts": {
+    "dev": "vite",
+    "dev:slot": "vite --open /",
+    "dev:lobby": "vite --open /lobby/",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "simulate": "tsx src/sim/rtpSim.ts"
+  },
+  "dependencies": {
+    "pixi.js": "^8.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}
